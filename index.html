@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kalaivani G, MERN Stack Portfolio</title>
+<meta name="claude:search" content="A detailed portfolio website for Kalaivani G, a React and MERN Stack developer. Visitors read about services, projects with flow diagrams, a career timeline, filterable skills, certificates and contact details.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f6fc;--card:#fff;--ink:#14163a;--soft:#53587d;--line:#d9def0;--brand:#4b36d6;--deep:#17124a;--hot:#ffb830;--mint:#6fe3c1;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c0d22;--card:#171936;--ink:#eceefe;--soft:#abb0d6;--line:#2c2f58;--brand:#a89bff}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c0d22;--card:#171936;--ink:#eceefe;--soft:#abb0d6;--line:#2c2f58;--brand:#a89bff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(4.5rem + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.075rem/1.6 "Source Sans 3",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#17124a;z-index:10}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.15;margin:0}
+a{text-decoration:none;color:var(--brand);font-weight:600}
+a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.wrap{max-width:70rem;margin:auto;padding:0 1.25rem}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:#17124a}
+.top .wrap{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;padding-block:.8rem;align-items:center}
+.top a{color:#fff}.top b{font-family:Sora,sans-serif;color:#fff;margin-right:auto}
+.hero{background:#17124a;color:#fff;padding:4rem 0 6rem}
+.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:3rem;align-items:center}
+h1{font-size:clamp(2.4rem,6vw,4.6rem);font-weight:800}
+.hero p{color:#d5d3f5;max-width:36rem}
+.btn{display:inline-block;padding:.75rem 1.4rem;border-radius:2rem;border:2px solid #fff;color:#fff;margin:.5rem .5rem 0 0}
+.btn.main{background:var(--hot);border-color:var(--hot);color:#17124a}
+.stack{display:grid;gap:.8rem}
+.stack div{padding:1.1rem 1.3rem;border-radius:1rem;color:#17124a;font:600 1.15rem Sora,sans-serif}
+.stack div:nth-child(1){background:var(--mint);margin-right:3rem}
+.stack div:nth-child(2){background:var(--hot);margin:0 1.5rem}
+.stack div:nth-child(3){background:#ff9ec4;margin-left:3rem}
+.stack div:nth-child(4){background:#c7bfff;margin-right:1.5rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border-radius:1.25rem;margin-top:-3rem;border:1px solid var(--line)}
+.stats div{padding:1.5rem;text-align:center;color:var(--soft)}
+.stats strong{display:block;font:800 2.4rem Sora,sans-serif;color:var(--brand)}
+section{padding-top:5rem}
+section>h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:1.75rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.25rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:1.25rem;padding:1.5rem}
+.card p{margin:.6rem 0 0;color:var(--soft)}
+.project{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:1.5rem}
+.flow{background:#17124a;color:#17124a;border-radius:1rem;padding:1.5rem;display:grid;gap:.6rem;align-content:center;justify-items:center}
+.flow span{display:block;text-align:center;background:var(--mint);border-radius:.6rem;padding:.55rem;font-weight:600;width:100%}
+.flow span:nth-child(2){width:85%}.flow span:nth-child(3){width:70%;background:var(--hot)}.flow span:nth-child(4){width:55%;background:#ff9ec4}
+.time{border-left:3px solid var(--brand);padding-left:1.5rem;display:grid;gap:1.25rem}
+.time .card{position:relative}
+.time .card::before{content:"";position:absolute;left:-2.1rem;top:1.8rem;width:1rem;height:1rem;border-radius:50%;background:var(--hot)}
+.filters button{font:600 1rem "Source Sans 3",sans-serif;padding:.45rem 1.1rem;margin:0 .4rem .6rem 0;border-radius:2rem;border:2px solid var(--brand);background:none;color:var(--brand);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--brand);color:var(--card)}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.6rem 1rem;font-weight:600}
+.chips span.off{opacity:.25}
+.contact{margin-top:5rem;background:#17124a;color:#fff;padding:4rem 0;text-align:center;overflow-wrap:anywhere}
+.contact h2{font-size:clamp(1.7rem,5vw,3rem)}
+@media (max-width:48rem){.hero .wrap,.project{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.top{position:static}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap"><b>Kalaivani G</b><a href="#work">Work</a><a href="#journey">Journey</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+<header class="hero"><div class="wrap">
+<div><h1>I build web apps people use at work</h1>
+<p>I’m Kalaivani G, a React and MERN Stack developer in Tiruppur. I take projects from the first screen to live hosting, and currently work at Acoustical Surfaces Industries.</p>
+<a class="btn main" href="#work">See my work</a><a class="btn" href="mailto:kalaivanigovindasamy2000@gmail.com">Email me</a></div>
+<div class="stack"><div>React.js</div><div>Node.js</div><div>Express.js</div><div>MongoDB</div></div>
+</div></header>
+<main class="wrap">
+<div class="stats"><div><strong>3</strong>years of experience (approx.)</div><div><strong>30%</strong>less time-to-hire with Connect ATS</div><div><strong>2</strong>featured full-stack projects</div></div>
+<section><h2>What I do</h2><div class="grid">
+<div class="card"><h3>Frontend</h3><p>Modular, responsive React interfaces that work across browsers and devices.</p></div>
+<div class="card"><h3>Backend</h3><p>REST APIs with Node.js, Express and MongoDB for reliable data flow.</p></div>
+<div class="card"><h3>Deployment</h3><p>Full-stack projects taken live on Render and Bluehost.</p></div>
+</div></section>
+<section id="work"><h2>Featured work</h2>
+<article class="card project"><div><h3>Sales Management CRM</h3><p>An internal tool used by all employees and the CEO. I was the sole developer of the frontend, REST APIs and data model.</p><p>The dashboard shows enquiry-to-sale conversion and revenue by salesperson. Staff add it to their phone home screen from Chrome.</p><p>React.js, Bootstrap, Node.js, MongoDB</p></div>
+<div class="flow" aria-label="From enquiry to revenue"><span>Enquiries</span><span>Conversion to sales</span><span>Revenue by salesperson</span></div></article>
+<article class="card project"><div><h3>Connect ATS</h3><p>A recruitment platform that reduced time-to-hire by 30%.</p><p>It manages the candidate pipeline, scheduling, notifications and analytics.</p><p>React.js, Node.js</p></div>
+<div class="flow" aria-label="Platform features"><span>Candidate pipeline</span><span>Scheduling</span><span>Notifications</span><span>Analytics</span></div></article>
+</section>
+<section id="journey"><h2>My journey</h2><div class="time">
+<div class="card"><h3>Web Developer</h3><p>Acoustical Surfaces Industries, April 2024 to present. Built and deployed a public company website in React.js and Bootstrap with responsive product pages, plus REST APIs in Node.js.</p></div>
+<div class="card"><h3>Graduate Engineer Trainee</h3><p>Montbleu Technologies, August 2023 to January 2024. Built the React frontend of an interview scheduling app with Material UI, working with design, backend and QA teams.</p></div>
+<div class="card"><h3>MERN Stack training</h3><p>Certificates from Nschool Academy and SmartCliff, Coimbatore, 2023.</p></div>
+<div class="card"><h3>B.E. Electronics and Communication</h3><p>Tamilnadu College of Engineering, 2018 to 2022, 80%.</p></div>
+</div></section>
+<section id="skills"><h2>Skills</h2>
+<div class="filters"><button data-f="all" aria-pressed="true">All</button><button data-f="f" aria-pressed="false">Frontend</button><button data-f="b" aria-pressed="false">Backend</button><button data-f="t" aria-pressed="false">Tools</button></div>
+<div class="chips" id="chips"></div></section>
+</main>
+<footer class="contact" id="contact"><div class="wrap"><h2>Let’s work together</h2>
+<p>kalaivanigovindasamy2000@gmail.com</p>
+<a class="btn main" href="mailto:kalaivanigovindasamy2000@gmail.com">Email me</a><a class="btn" target="_blank" rel="noopener" href="https://linkedin.com/in/kalaivani-g-67633b251">LinkedIn</a><a class="btn" target="_blank" rel="noopener" href="https://github.com/Kalairichie">GitHub</a></div></footer>
+<script>
+const skills={f:["JavaScript (ES6+)","HTML5","CSS3","React.js","Redux Toolkit","React Router","Bootstrap 5","Material UI"],b:["Node.js","Express.js","REST APIs","MongoDB","MySQL","SQL"],t:["Git","GitHub","Axios","Postman","Vite","Render","Bluehost"]};
+const box=document.getElementById("chips");
+for(const k in skills)for(const s of skills[k]){const e=document.createElement("span");e.textContent=s;e.dataset.g=k;box.append(e)}
+const btns=document.querySelectorAll(".filters button");
+btns.forEach(b=>b.onclick=()=>{btns.forEach(x=>x.setAttribute("aria-pressed",x===b));for(const c of box.children)c.classList.toggle("off",b.dataset.f!=="all"&&c.dataset.g!==b.dataset.f)});
+</script>
+</body>
+</html>
